@@ -1,0 +1,16 @@
+name: Sandbox CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+jobs:
+  sandbox-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check FAIL_CI marker
+        run: |
+          if [ -f FAIL_CI ]; then
+            echo "FAIL_CI marker present -> failing check"
+            exit 1
+          fi
+          echo "sandbox-ci passed"
