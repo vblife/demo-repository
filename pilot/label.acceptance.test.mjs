@@ -10,6 +10,10 @@ test('collapses runs of internal whitespace into a single space', () => {
   assert.equal(normalizeLabel('Sandbox   Label'), 'sandbox label');
 });
 
+test('collapses a tab and newline between words into a single space', () => {
+  assert.equal(normalizeLabel('Sandbox\t\nLabel'), 'sandbox label');
+});
+
 test('returns an empty string for a whitespace-only label', () => {
   assert.equal(normalizeLabel('   '), '');
 });

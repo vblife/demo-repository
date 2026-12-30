@@ -3,5 +3,5 @@ export function normalizeLabel(text) {
     throw new TypeError('Label must be a string');
   }
 
-  return text.trim().toLowerCase();
+  return text.trim().replace(/\s+/g, ' ').toLowerCase();
 }
