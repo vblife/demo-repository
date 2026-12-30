@@ -1,0 +1,19 @@
+name: Sandbox CI
+
+on:
+  pull_request:
+    branches: [feature/fde-m2-repeat-steering]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  sandbox-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test pilot/*.test.mjs
